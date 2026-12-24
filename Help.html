@@ -3,329 +3,742 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MMP Simple U-Bolt – User Guide | Make My Plant</title>
+  <title>MMP Simple U-Bolt – Pipe Support Catalog (v1.0.0) | Help &amp; Documentation</title>
   <style>
     :root {
-      --navy: #0f2744;
-      --teal: #0d7a7a;
-      --teal-light: #e6f4f4;
-      --bg: #f7f9fc;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #4b5563;
-      --border: #dce3ec;
-      --warn-bg: #fff8e6;
-      --warn-border: #f59e0b;
+      --navy: #0F172A;
+      --navy-sub: #1E293B;
+      --teal: #0284C7;
+      --teal-dark: #0369A1;
+      --sky: #38BDF8;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #475569;
+      --amber: #F59E0B;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --info-bg: #F0F9FF;
+      --info-border: #BAE6FD;
+      --code-bg: #F1F5F9;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-    }
-    .header {
-      background: linear-gradient(135deg, var(--navy), #163b63);
-      color: #ffffff;
-      padding: 36px 24px;
-    }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      margin-bottom: 12px;
-    }
-    .header h1 {
-      margin: 0 0 8px 0;
-      font-size: 28px;
-      line-height: 1.25;
-    }
-    .header p {
-      margin: 0;
-      color: #d7e3f4;
+      line-height: 1.65;
       font-size: 15px;
     }
-    .meta-bar {
+
+    /* Header */
+    header {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--teal);
+      padding: 28px 20px;
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 16px;
-      margin-top: 18px;
-      font-size: 13px;
-      color: #cbd8ea;
     }
-    .main {
-      padding: 28px 24px 48px;
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 22px;
-      box-shadow: 0 1px 3px rgba(15, 39, 68, 0.04);
-    }
-    h2 {
-      margin-top: 0;
-      color: var(--navy);
+
+    .logo-badge {
+      background-color: var(--teal);
+      color: #FFFFFF;
+      font-weight: 800;
       font-size: 20px;
-      border-bottom: 2px solid var(--teal-light);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      line-height: 1;
     }
-    h3 {
-      color: var(--navy);
-      font-size: 16px;
-      margin: 18px 0 8px;
+
+    .title-wrap h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .feature-box {
-      background: #f9fbfd;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-    }
-    .feature-box strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    code {
-      background: #eef2f7;
-      color: #0f2744;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: Consolas, "Courier New", monospace;
+
+    .title-wrap p {
+      color: #94A3B8;
       font-size: 13.5px;
+      margin-top: 3px;
     }
-    ol.steps {
-      padding-left: 20px;
-      margin: 0;
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    ol.steps li {
+
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--navy-sub);
+      border: 1px solid #334155;
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .pill.accent {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .pill.sky {
+      color: var(--sky);
+    }
+
+    /* Quick Nav */
+    nav {
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--teal);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1060px;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    section.card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: #E0F2FE;
+      color: var(--teal-dark);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      padding-left: 22px;
       margin-bottom: 12px;
     }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    /* Code & Paths */
+    code {
+      font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+      font-size: 13px;
+      background-color: var(--code-bg);
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid #E2E8F0;
+      word-break: break-all;
+    }
+
+    pre {
+      font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+      font-size: 13px;
+      background-color: var(--navy);
+      color: #E2E8F0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+
+    pre .path-hi {
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    pre .comment {
+      color: #94A3B8;
+    }
+
+    /* Callouts */
     .callout {
-      background: var(--warn-bg);
-      border-left: 4px solid var(--warn-border);
-      padding: 14px 16px;
-      border-radius: 6px;
-      margin-top: 14px;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0;
       font-size: 14px;
     }
+
+    .callout.info {
+      background-color: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .callout.note {
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+    }
+
+    .callout strong {
+      color: var(--navy);
+    }
+
+    /* Quick Start Image */
+    .guide-figure {
+      margin: 10px 0 4px;
+      text-align: center;
+    }
+
+    .guide-figure a {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F1F5F9;
+    }
+
+    .guide-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .guide-figure figcaption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
-      margin-top: 10px;
     }
+
     th, td {
       border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: center;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
     }
+
     th {
-      background: var(--navy);
-      color: #ffffff;
-      font-weight: 600;
-    }
-    tbody tr:nth-child(even) {
-      background: #f8fafc;
-    }
-    .cta-box {
-      background: linear-gradient(135deg, var(--teal-light), #eef7ff);
-      border: 1px solid #9bd1d1;
-      border-radius: 10px;
-      padding: 22px 24px;
-      margin-bottom: 22px;
-    }
-    .cta-box h2 {
-      border-bottom: none;
-      margin-bottom: 8px;
-      padding-bottom: 0;
+      background-color: #F1F5F9;
       color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .btn {
+
+    tbody tr:nth-child(even) {
+      background-color: #FAFBFD;
+    }
+
+    .std-badge {
       display: inline-block;
-      margin-top: 10px;
-      background: var(--teal);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 14px;
+      background-color: #E0F2FE;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 5px;
     }
-    .btn:hover {
-      background: #0a6363;
+
+    /* Step Cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
     }
-    .footer {
-      text-align: center;
-      color: var(--muted);
+
+    .step-box {
+      background-color: var(--bg);
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--teal);
+      color: #FFFFFF;
+      font-weight: 700;
       font-size: 13px;
-      padding: 16px 24px 32px;
+      margin-bottom: 10px;
     }
-    .footer a { color: var(--teal); }
+
+    .step-box h4 {
+      font-size: 14.5px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Survey Banner */
+    .survey-box {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px 28px;
+      border-left: 6px solid var(--sky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .survey-box .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      background-color: var(--navy-sub);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .survey-box h2 {
+      color: #FFFFFF;
+      border: none;
+      padding: 0;
+      margin-bottom: 6px;
+    }
+
+    .survey-box p {
+      color: #CBD5E1;
+      font-size: 14px;
+      margin-bottom: 0;
+      max-width: 660px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--teal);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal-dark);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #F1F5F9;
+      padding: 22px 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--teal-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="container">
-      <div class="badge">MAKE MY PLANT (MMP) &bull; WATER &amp; WASTEWATER CATALOG SERIES</div>
-      <h1>MMP Simple U-Bolt &ndash; Pipe Support Catalog</h1>
-      <p>Lightweight, parametric 3D Simple U-Bolt pipe support library for AutoCAD Plant 3D (JIS, ASME, DIN/EN, and JIS-PVC).</p>
-      <div class="meta-bar">
-        <span><strong>Version:</strong> 1.0.0 (Free Edition)</span>
-        <span><strong>Compatibility:</strong> AutoCAD Plant 3D 2022 &ndash; 2027 (64-bit)</span>
-        <span><strong>Units:</strong> Metric (mm)</span>
-        <span><strong>Sizes:</strong> DN15 &ndash; DN300</span>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="logo-badge">MMP</div>
+        <div class="title-wrap">
+          <h1>MMP Simple U-Bolt — Pipe Support Catalog</h1>
+          <p>Make My Plant (MMP) &nbsp;|&nbsp; Water &amp; Wastewater 3D Catalog Solutions for AutoCAD Plant 3D</p>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill accent">v1.0.0 FREE</span>
+        <span class="pill">METRIC (mm)</span>
+        <span class="pill sky">PLANT 3D 2022–2027</span>
       </div>
     </div>
   </header>
 
-  <main class="main">
-    <div class="container">
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#overview">Overview</a>
+      <a href="#quickstart">Quick Start Diagram</a>
+      <a href="#folders">Isolated Folders</a>
+      <a href="#installation">Setup Guide</a>
+      <a href="#standards">4 Standards &amp; Sizes</a>
+      <a href="#parametric">Formulas &amp; ISO/BOM</a>
+      <a href="#faq">Troubleshooting</a>
+      <a href="#support">Support</a>
+    </div>
+  </nav>
 
-      <section class="card">
-        <h2>1. Overview &amp; Key Features</h2>
-        <p>
-          Designed specifically for water and wastewater treatment (WWT) and industrial piping engineers,
-          <strong>MMP Simple U-Bolt</strong> provides a clean, single-solid Python parametric U-Bolt catalog covering
-          four widely used pipe outer diameter standards across Asia, Europe, and North America.
-        </p>
-        <div class="grid-2">
-          <div class="feature-box">
-            <strong>4 International Pipe Standards</strong>
-            Includes JIS (SGP/SUS), ASME (NPS), DIN/EN (ISO), and JIS-PVC (JIS K 6741 VP16&ndash;VP300) in one catalog.
-          </div>
-          <div class="feature-box">
-            <strong>Clean United 3D Solid</strong>
-            Generated via lightweight Python script (<code>MMP_SUP_UBoltSimple.py</code>) as a single united 3D solid for fast model performance and clean Orthos/Navisworks clash checks.
-          </div>
-          <div class="feature-box">
-            <strong>Isometric &amp; BOM Ready</strong>
-            Pre-configured with <code>TYPE=SUPPORT</code>, <code>SKEY=GUID</code>, and structured family/size descriptions for automatic Isometric symbols and Bill of Materials.
-          </div>
-          <div class="feature-box">
-            <strong>Isolated MMP Folder Architecture</strong>
-            Stored inside dedicated <code>CPak MMP</code> and <code>CustomScripts\MMP_SUP_UBoltSimple</code> folders without overwriting stock Autodesk catalogs or your existing scripts.
-          </div>
+  <main>
+
+    <!-- 1. OVERVIEW -->
+    <section id="overview" class="card">
+      <h2>Overview &amp; Compatibility <span class="tag">v1.0.0</span></h2>
+      <p>
+        <strong>MMP Simple U-Bolt – Pipe Support Catalog</strong> provides a clean, lightweight, parametric 3D U-Bolt pipe support library built specifically for <strong>AutoCAD Plant 3D</strong> users working on Water &amp; Wastewater Treatment (WWT) and industrial piping projects.
+      </p>
+      <ul>
+        <li><strong>Single United 3D Solid:</strong> Built with a clean custom Python script (<code>MMP_SUP_UBoltSimple</code>) that merges all geometry into a single watertight 3D solid for fast model performance and crisp orthographic/isometric views.</li>
+        <li><strong>4 International Pipe Standards Ready:</strong> Pre-configured for <strong>JIS</strong>, <strong>ASME</strong>, <strong>DIN</strong>, and <strong>JIS-PVC (VP)</strong> pipes covering 14 nominal sizes each (DN15–DN300 / VP16–VP300, M6–M16).</li>
+        <li><strong>Horizontal &amp; Vertical Placement:</strong> Snaps cleanly to pipe centerlines at origin <code>(0, 0, 0)</code> and supports both horizontal and vertical pipe runs.</li>
+        <li><strong>Supported Software:</strong> Autodesk AutoCAD Plant 3D 2022, 2023, 2024, 2025, 2026, and 2027 (64-bit Windows).</li>
+      </ul>
+
+      <div class="callout info">
+        <strong>Unit Compatibility (Metric &amp; Mixed-Metric Projects):</strong><br />
+        This catalog is authored in <strong>Metric (mm)</strong> and works seamlessly in both <strong>Metric</strong> and <strong>Mixed-Metric</strong> AutoCAD Plant 3D projects. Matching is driven by <code>Matching Pipe OD</code> (mm) and Nominal Diameter.
+      </div>
+
+      <div class="callout note">
+        <strong>Material &amp; Weight Intentionally Left Blank:</strong><br />
+        Because U-Bolt material grades (e.g., SUS304, SUS316, HDG Carbon Steel, PVC-coated) and unit weights vary by project specification and corrosive environment, the <code>Material</code> and <code>Weight</code> properties are intentionally left blank so piping engineers can assign project-specific values directly in Spec Editor.
+      </div>
+    </section>
+
+    <!-- 2. QUICK START DIAGRAM -->
+    <section id="quickstart" class="card">
+      <h2>Quick Start &amp; Dimensional Reference</h2>
+      <p>Click the diagram below to open the full-resolution 1920&times;1080 schematic and 4-step workflow guide.</p>
+      <figure class="guide-figure">
+        <a href="images/QuickStart_Guide.png" target="_blank" rel="noopener">
+          <img src="images/QuickStart_Guide.png" alt="MMP Simple U-Bolt Dimensional Schematic and 4-Step Quick Start Guide" />
+        </a>
+        <figcaption>MMP Simple U-Bolt v1.0.0 — Dimensional Schematic (OD, M, BP, BL), 4 Standards, Quick Start Workflow &amp; Feedback QR.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. ISOLATED FOLDER ARCHITECTURE -->
+    <section id="folders" class="card">
+      <h2>Isolated Folder Architecture <span class="tag">Non-Overwriting</span></h2>
+      <p>
+        Every Make My Plant (MMP) catalog uses a <strong>100% isolated folder architecture</strong> inside your AutoCAD Plant 3D <code>&lt;SharedContentFolder&gt;</code> (default: <code>C:\AutoCAD Plant 3D 202X Content\</code>). Installing or uninstalling this pack will never overwrite stock Autodesk catalogs, existing user scripts, or other MMP catalogs.
+      </p>
+      <pre><span class="path-hi">&lt;SharedContentFolder&gt;\CPak MMP\Supports\MMP_SUP_UBoltSimple\</span>
+├── MMP_SUP_UBoltSimple.pcat        <span class="comment"># Main Catalog (4 Part Families: JIS, ASME, DIN, JIS-PVC)</span>
+├── Help.html                       <span class="comment"># Offline Documentation</span>
+├── privacy-policy.html             <span class="comment"># Privacy Policy</span>
+└── images\
+    └── QuickStart_Guide.png        <span class="comment"># Dimensional Schematic &amp; Quick Start Reference</span>
+
+<span class="path-hi">&lt;SharedContentFolder&gt;\CPak Common\CustomScripts\MMP_SUP_UBoltSimple\</span>
+├── MMP_SUP_UBoltSimple.py          <span class="comment"># Parametric 3D Solid Python Script</span>
+├── MMP_SUP_UBoltSimple_32.png      <span class="comment"># Thumbnail 32x32 px</span>
+├── MMP_SUP_UBoltSimple_64.png      <span class="comment"># Thumbnail 64x64 px</span>
+├── MMP_SUP_UBoltSimple_200.png     <span class="comment"># Thumbnail 200x200 px</span>
+└── MMP_SUP_UBoltSimple_640.png     <span class="comment"># Thumbnail 640x640 px</span></pre>
+    </section>
+
+    <!-- 4. INSTALLATION & SETUP -->
+    <section id="installation" class="card">
+      <h2>Installation &amp; First-Time Setup</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h4>Install Content Pack</h4>
+          <p>Run the signed installer (<code>.msi</code>) from Autodesk App Store. Files are deployed automatically into the two isolated folders shown above.</p>
         </div>
-      </section>
-
-      <section class="card">
-        <h2>2. Installation &amp; Activation Steps</h2>
-        <ol class="steps">
-          <li>
-            <strong>Install Content Files:</strong> Run the installer and verify the files are placed in your AutoCAD Plant 3D Shared Content Folder (default: <code>C:\AutoCAD Plant 3D 20XX Content\</code>):
-            <ul>
-              <li>Catalog: <code>CPak MMP\MMP_SUP_UBoltSimple.pcat</code></li>
-              <li>Custom Script &amp; Icons: <code>CPak Common\CustomScripts\MMP_SUP_UBoltSimple\</code></li>
-            </ul>
-          </li>
-          <li>
-            <strong>Register Custom Python Script (Required Once):</strong> Launch <strong>AutoCAD Plant 3D</strong> (run as Administrator if your Content Folder is under <code>C:\</code>), open any drawing, type <code>PLANTREGISTERCUSTOMSCRIPTS</code> in the Command Line, and press <strong>Enter</strong>. Wait until registration completes, then <strong>close and restart AutoCAD Plant 3D</strong>.
-          </li>
-          <li>
-            <strong>Add to Your Project Pipe Supports Spec:</strong> Open <strong>AutoCAD Plant 3D Spec Editor</strong>, open <code>CPak MMP\MMP_SUP_UBoltSimple.pcat</code> in the Catalog Editor tab, and add the required standard(s)&mdash;<code>U-Bolt (JIS)</code>, <code>U-Bolt (ASME)</code>, <code>U-Bolt (DIN)</code>, or <code>U-Bolt (JIS-PVC)</code>&mdash;into your project's <code>PipeSupportsSpec.pspx</code>. Save the Spec and refresh your Tool Palette in Plant 3D.
-          </li>
-        </ol>
-
-        <div class="callout">
-          <strong>Engineering Note (DN vs. Pipe OD):</strong> AutoCAD Plant 3D matches Pipe Supports by <em>Nominal Size (DN)</em> rather than Pipe OD. To prevent 3D clashes and ensure accurate material take-offs, always pick the U-Bolt standard matching your pipe line (e.g., use <code>U-Bolt (JIS-PVC)</code> for JIS K 6741 PVC pipes and <code>U-Bolt (ASME)</code> for ASME pipes), or load only your active project standard(s) into <code>PipeSupportsSpec</code>.
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <h4>Register Custom Script</h4>
+          <p>Open AutoCAD Plant 3D, run <code>PLANTREGISTERCUSTOMSCRIPTS</code> in the command line, wait for completion, then <strong>restart Plant 3D</strong>.</p>
         </div>
-      </section>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <h4>Add to Pipe Supports Spec</h4>
+          <p>Open <strong>Spec Editor</strong>, load <code>MMP_SUP_UBoltSimple.pcat</code>, and click <em>Add to Spec</em> to copy the desired families into your project's <code>PipeSupportsSpec.pspx</code>.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">4</div>
+          <h4>Place &amp; Export Isometric</h4>
+          <p>Save your spec, run <code>PLANTSPECUPDATECHECK</code> in Plant 3D, place U-Bolts on horizontal or vertical pipes, and generate Quick Iso / Production Iso.</p>
+        </div>
+      </div>
 
-      <section class="card">
-        <h2>3. Parametric Formula &amp; Dimension Table</h2>
-        <p>
-          <strong>Script Name:</strong> <code>MMP_SUP_UBoltSimple</code> &nbsp;|&nbsp;
-          <strong>Origin Point:</strong> Pipe Centerline <code>(0, 0, 0)</code> &nbsp;|&nbsp;
-          <strong>Parameters:</strong> <code>OD</code> (Pipe Outer Diameter), <code>M</code> (Rod Diameter) &nbsp;|&nbsp;
-          <strong>Calculated Geometry:</strong> Center-to-Center Pitch <code>BP = OD + M</code>, Leg Length <code>BL = 0.5 &times; OD + 20 mm</code>.
-        </p>
+      <div class="callout info">
+        <strong>Tip for Multi-User / Network Shared Content Folders:</strong><br />
+        If your team uses a custom network Shared Content Folder (check via <code>PLANTMODIFYSHAREDCONTENTFOLDER</code>), copy the two folders <code>CPak MMP\Supports\MMP_SUP_UBoltSimple\</code> and <code>CPak Common\CustomScripts\MMP_SUP_UBoltSimple\</code> to your shared server location, then run <code>PLANTREGISTERCUSTOMSCRIPTS</code> once on each workstation.
+      </div>
+    </section>
 
+    <!-- 5. SUPPORTED STANDARDS & SIZES -->
+    <section id="standards" class="card">
+      <h2>Included Part Families &amp; Size Range</h2>
+      <p>The catalog file <code>MMP_SUP_UBoltSimple.pcat</code> contains <strong>4 Part Families</strong> with <strong>14 sizes each</strong> (56 parametric size records total):</p>
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Nominal Size (DN)</th>
-              <th>JIS OD (mm)</th>
-              <th>ASME OD (mm)</th>
-              <th>DIN / EN OD (mm)</th>
-              <th>JIS-PVC OD (mm)<br/><small>(JIS K 6741)</small></th>
-              <th>Rod Diameter M (mm)</th>
+              <th>Part Family Name</th>
+              <th>Design Standard</th>
+              <th>Nominal Size Range</th>
+              <th>Matching Pipe OD (mm)</th>
+              <th>U-Bolt Rod (M)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>15</td><td>21.7</td><td>21.3</td><td>21.3</td><td>22.0 (VP16)</td><td>6.0</td></tr>
-            <tr><td>20</td><td>27.2</td><td>26.7</td><td>26.9</td><td>26.0 (VP20)</td><td>6.0</td></tr>
-            <tr><td>25</td><td>34.0</td><td>33.4</td><td>33.7</td><td>32.0 (VP25)</td><td>6.0</td></tr>
-            <tr><td>32</td><td>42.7</td><td>42.2</td><td>42.4</td><td>38.0 (VP30)</td><td>8.0</td></tr>
-            <tr><td>40</td><td>48.6</td><td>48.3</td><td>48.3</td><td>48.0 (VP40)</td><td>8.0</td></tr>
-            <tr><td>50</td><td>60.5</td><td>60.3</td><td>60.3</td><td>60.0 (VP50)</td><td>8.0</td></tr>
-            <tr><td>65</td><td>76.3</td><td>73.0</td><td>76.1</td><td>76.0 (VP65)</td><td>10.0</td></tr>
-            <tr><td>80</td><td>89.1</td><td>88.9</td><td>88.9</td><td>89.0 (VP75)</td><td>10.0</td></tr>
-            <tr><td>100</td><td>114.3</td><td>114.3</td><td>114.3</td><td>114.0 (VP100)</td><td>10.0</td></tr>
-            <tr><td>125</td><td>139.8</td><td>141.3</td><td>139.7</td><td>140.0 (VP125)</td><td>12.0</td></tr>
-            <tr><td>150</td><td>165.2</td><td>168.3</td><td>168.3</td><td>165.0 (VP150)</td><td>12.0</td></tr>
-            <tr><td>200</td><td>216.3</td><td>219.1</td><td>219.1</td><td>216.0 (VP200)</td><td>12.0</td></tr>
-            <tr><td>250</td><td>267.4</td><td>273.0</td><td>273.0</td><td>267.0 (VP250)</td><td>16.0</td></tr>
-            <tr><td>300</td><td>318.5</td><td>323.9</td><td>323.9</td><td>318.0 (VP300)</td><td>16.0</td></tr>
+            <tr>
+              <td><strong>Simple U-Bolt (JIS)</strong></td>
+              <td><span class="std-badge">JIS</span></td>
+              <td>DN15 – DN300 (14 sizes)</td>
+              <td>21.7 – 318.5 mm</td>
+              <td>M6 – M16</td>
+            </tr>
+            <tr>
+              <td><strong>Simple U-Bolt (ASME)</strong></td>
+              <td><span class="std-badge">ASME</span></td>
+              <td>DN15 – DN300 (14 sizes)</td>
+              <td>21.3 – 323.9 mm</td>
+              <td>M6 – M16</td>
+            </tr>
+            <tr>
+              <td><strong>Simple U-Bolt (DIN)</strong></td>
+              <td><span class="std-badge">DIN</span></td>
+              <td>DN15 – DN300 (14 sizes)</td>
+              <td>21.3 – 323.9 mm</td>
+              <td>M6 – M16</td>
+            </tr>
+            <tr>
+              <td><strong>Simple U-Bolt (JIS-PVC)</strong></td>
+              <td><span class="std-badge">JIS K 6741</span></td>
+              <td>VP16 – VP300 (14 sizes)</td>
+              <td>22.0 – 318.0 mm</td>
+              <td>M6 – M16</td>
+            </tr>
           </tbody>
         </table>
-      </section>
+      </div>
+    </section>
 
-      <section class="cta-box">
-        <h2>Vote for the Next Water Treatment Catalog (30-Second Survey)</h2>
-        <p>
-          We are building modular 3D catalogs tailored for Water &amp; Wastewater Treatment plants (EPDM-lined U-Bolts,
-          Pipe Clamps, uPVC/HDPE/FRP Piping, Butterfly &amp; Diaphragm Valves, Submersible Pumps, and FRP Tanks) for
-          <strong>AutoCAD Plant 3D, CADWorx, and Revit</strong>. Tell us what you need most and get early-bird access.
-        </p>
-        <a class="btn" href="https://forms.gle/hfaEXGtrBBsyR3QC8" target="_blank" rel="noopener">
-          Take the 30-Second Survey &rarr;
-        </a>
-      </section>
+    <!-- 6. PARAMETRIC RULES & ISO/BOM METADATA -->
+    <section id="parametric" class="card">
+      <h2>Parametric Geometry &amp; ISO / BOM Metadata</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Property / Parameter</th>
+              <th>Configured Value / Formula</th>
+              <th>Engineering Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Script Function Name</strong></td>
+              <td><code>MMP_SUP_UBoltSimple</code></td>
+              <td>Validates <code>OD &gt; 0</code> and <code>M &gt; 0</code>; outputs 1 united 3D solid.</td>
+            </tr>
+            <tr>
+              <td><strong>Leg Center Pitch (BP)</strong></td>
+              <td><code>BP = OD + M</code></td>
+              <td>Center-to-center distance between both threaded legs (mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Leg Length (BL)</strong></td>
+              <td><code>BL = 0.5 &times; OD + 20 mm</code></td>
+              <td>Measured downward from pipe centerline <code>(0, 0, 0)</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Origin &amp; Orientation</strong></td>
+              <td>Origin <code>(0, 0, 0)</code> &nbsp;|&nbsp; Dir <code>(-1, 0, 0)</code></td>
+              <td>Aligns cleanly with pipe centerline on horizontal and vertical runs.</td>
+            </tr>
+            <tr>
+              <td><strong>Manufacturer</strong></td>
+              <td><code>Make My Plant</code></td>
+              <td>Populated automatically in BOM and Data Manager.</td>
+            </tr>
+            <tr>
+              <td><strong>Iso Symbol Definition</strong></td>
+              <td><code>TYPE=SUPPORT,SKEY=GUID</code></td>
+              <td>Generates standard guide/U-Bolt support symbol on Plant 3D Isometrics.</td>
+            </tr>
+            <tr>
+              <td><strong>Material &amp; Weight</strong></td>
+              <td><em>Blank (User-defined)</em></td>
+              <td>Assign in Spec Editor to match your project specification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>4. Uninstallation, Troubleshooting &amp; Support</h2>
-        <h3>Uninstallation</h3>
-        <p>
-          Uninstall via <strong>Windows Control Panel &rarr; Programs and Features</strong> (or delete
-          <code>CPak MMP\MMP_SUP_UBoltSimple.pcat</code> and <code>CPak Common\CustomScripts\MMP_SUP_UBoltSimple</code>),
-          then run <code>PLANTREGISTERCUSTOMSCRIPTS</code> in AutoCAD Plant 3D to refresh the script index.
-        </p>
-        <h3>Common Issues</h3>
-        <ul>
-          <li><strong>Script does not appear in Spec Editor:</strong> Ensure you ran <code>PLANTREGISTERCUSTOMSCRIPTS</code> with Administrator rights and fully restarted both Plant 3D and Spec Editor.</li>
-          <li><strong>Custom Shared Content Folder path:</strong> If your company stores Plant 3D content on a network drive or <code>D:\</code>, run <code>PLANTCONTENTFOLDER</code> in Plant 3D to check your active folder and copy <code>CPak MMP</code> and <code>CPak Common\CustomScripts\MMP_SUP_UBoltSimple</code> there.</li>
-        </ul>
-        <h3>Technical Support</h3>
-        <p>
-          For bug reports, custom catalog requests, or feedback, contact <strong>Make My Plant (MMP)</strong> at:
-          <a href="mailto:makemyplant25@gmail.com">makemyplant25@gmail.com</a>
-        </p>
-      </section>
+    <!-- 7. TROUBLESHOOTING & UNINSTALL -->
+    <section id="faq" class="card">
+      <h2>Troubleshooting &amp; Uninstallation</h2>
 
-    </div>
+      <h3>1. U-Bolt does not generate 3D geometry after placing from Tool Palette</h3>
+      <p>
+        Run <code>PLANTREGISTERCUSTOMSCRIPTS</code> in the AutoCAD Plant 3D command line, verify that no errors appear, and completely close and reopen AutoCAD Plant 3D. Also ensure your Windows user account has read/write access to <code>&lt;SharedContentFolder&gt;\CPak Common\CustomScripts\</code>.
+      </p>
+
+      <h3>2. Support size does not match my routed pipe</h3>
+      <p>
+        Confirm that the Part Family added to <code>PipeSupportsSpec.pspx</code> matches your pipe standard's outside diameter (e.g., use <em>Simple U-Bolt (JIS-PVC)</em> for VP pipes, <em>Simple U-Bolt (ASME)</em> for ASME B36.10/B36.19 pipes, or <em>Simple U-Bolt (JIS)</em> for JIS G3452/G3454 pipes).
+      </p>
+
+      <h3>3. Safe Uninstallation</h3>
+      <p>
+        Uninstall cleanly via Windows <strong>Settings &rarr; Apps &rarr; Installed Apps</strong> (or Control Panel &rarr; Programs and Features). Because all files live inside dedicated <code>MMP_SUP_UBoltSimple</code> folders, removal will not disturb any other catalogs or custom scripts.
+      </p>
+    </section>
+
+    <!-- 8. SURVEY CTA -->
+    <section class="survey-box">
+      <div>
+        <span class="eyebrow">30-SECOND WWT ENGINEER SURVEY</span>
+        <h2>Vote for Our Next AutoCAD Plant 3D Catalog!</h2>
+        <p>
+          Help us prioritize upcoming Water &amp; Wastewater 3D packs (Pipe Shoes, Guide Supports, PVC/uPVC Valves, FRP Tanks, Chemical Scrubbers, and Pipe Rack Supports).
+        </p>
+      </div>
+      <a class="btn-primary" href="https://forms.gle/hfaEXGtrBBsyR3QC8" target="_blank" rel="noopener">
+        Take 30-Second Survey &rarr;
+      </a>
+    </section>
+
+    <!-- 9. SUPPORT -->
+    <section id="support" class="card">
+      <h2>Support &amp; Legal Information</h2>
+      <ul>
+        <li><strong>Developer / Publisher:</strong> Make My Plant (MMP)</li>
+        <li><strong>Technical Support Email:</strong> <a href="mailto:makemyplant25@gmail.com">makemyplant25@gmail.com</a></li>
+        <li><strong>Online Documentation:</strong> <a href="https://makemyplant25-lgtm.github.io/makemyplant-docs/Help.html" target="_blank" rel="noopener">https://makemyplant25-lgtm.github.io/makemyplant-docs/Help.html</a></li>
+        <li><strong>Privacy Policy:</strong> <a href="privacy-policy.html">View Local Privacy Policy</a> &nbsp;|&nbsp; <a href="https://makemyplant25-lgtm.github.io/makemyplant-docs/privacy-policy.html" target="_blank" rel="noopener">Online Privacy Policy</a></li>
+      </ul>
+    </section>
+
   </main>
 
-  <footer class="footer">
-    &copy; 2026 Make My Plant (MMP). All rights reserved. AutoCAD and AutoCAD Plant 3D are registered trademarks of Autodesk, Inc.
-    &bull; <a href="privacy-policy.html">Privacy Policy</a>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Make My Plant (MMP). All rights reserved.</span>
+      <span>
+        <a href="privacy-policy.html">Privacy Policy</a> &nbsp;&bull;&nbsp;
+        <a href="mailto:makemyplant25@gmail.com">makemyplant25@gmail.com</a>
+      </span>
+    </div>
   </footer>
+
 </body>
 </html>
